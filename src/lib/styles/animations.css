@@ -1,0 +1,115 @@
+/* Keyframe Animations */
+
+@keyframes holographic-shift {
+	0%, 100% {
+		background-position: 0% 50%;
+		filter: hue-rotate(0deg) drop-shadow(0 0 20px rgba(138, 43, 226, 0.5));
+	}
+	25% {
+		filter: hue-rotate(90deg) drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));
+	}
+	50% {
+		background-position: 100% 50%;
+		filter: hue-rotate(180deg) drop-shadow(0 0 20px rgba(255, 0, 255, 0.5));
+	}
+	75% {
+		filter: hue-rotate(270deg) drop-shadow(0 0 20px rgba(0, 255, 128, 0.5));
+	}
+}
+
+@keyframes float-3d {
+	0%, 100% {
+		transform: translateY(0px) translateZ(0px) rotateX(0deg);
+	}
+	33% {
+		transform: translateY(-20px) translateZ(20px) rotateX(5deg);
+	}
+	66% {
+		transform: translateY(-10px) translateZ(-10px) rotateX(-5deg);
+	}
+}
+
+@keyframes pulse-glow {
+	0%, 100% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	50% {
+		opacity: 0.8;
+		filter: brightness(1.5);
+	}
+}
+
+@keyframes grid-move {
+	0% {
+		transform: translateY(0) translateX(0);
+	}
+	100% {
+		transform: translateY(-50px) translateX(-50px);
+	}
+}
+
+@keyframes particle-float {
+	0%, 100% {
+		transform: translate(0, 0);
+		opacity: 0.3;
+	}
+	50% {
+		transform: translate(var(--tx), var(--ty));
+		opacity: 0.8;
+	}
+}
+
+@keyframes rotate-slow {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes fade-in-scale {
+	from {
+		opacity: 0;
+		transform: scale(0.9) translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+@keyframes border-glow {
+	0%, 100% {
+		border-color: rgba(138, 43, 226, 0.5);
+		box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+	}
+	33% {
+		border-color: rgba(0, 255, 255, 0.5);
+		box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+	}
+	66% {
+		border-color: rgba(255, 0, 255, 0.5);
+		box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+	}
+}
+
+/* Animation Utility Classes */
+
+.animate-float-3d {
+	animation: float-3d 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+	animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-fade-in-scale {
+	animation: fade-in-scale 0.8s ease-out forwards;
+	opacity: 0;
+}
+
+.animate-border-glow {
+	animation: border-glow 4s ease infinite;
+}
